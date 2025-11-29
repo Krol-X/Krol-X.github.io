@@ -1,0 +1,219 @@
+@import url("https://fonts.googleapis.com/css2?family=Rubik:wght@800;900&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/************ Layout ************/
+
+.container {
+  width: 100%;
+  height: 100%;
+
+  font-family: "Trebuchet MS", sans-serif;
+  color: #e0e0e0;
+  background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url("./images/background.jpg") center/cover no-repeat fixed;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+
+  padding-top: 1.5rem;
+}
+
+.title {
+  font-family: "Rubik", sans-serif;
+  font-weight: 900;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-stretch: expanded;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+
+  text-transform: uppercase;
+  transform: scaleY(1.2);
+
+  letter-spacing: 2px;
+
+  user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+}
+
+.description {
+  width: 100%;
+  max-width: 100%;
+  min-height: 2.5rem;
+  padding: 0.75rem;
+  font-size: clamp(0.85rem, 2.3vw, 1.05rem);
+
+  background: rgba(0, 0, 0, .5);
+  text-align: center;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.description:empty {
+  opacity: 0;
+}
+
+/************ Buttons ************/
+
+.buttons {
+  display: flex;
+}
+
+.buttons button {
+  padding: 0.66rem 1.66rem;
+
+  color: #222;
+  background: linear-gradient(145deg, #e6e6e6, #cfcfcf);
+
+  border: none;
+  border-radius: 8px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+  transition: 0.2s;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.3);
+}
+
+.buttons button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(145deg, #f0f0f0, #d9d9d9);
+}
+
+.buttons .refresh-button {
+  background: linear-gradient(145deg, #ffd95a, #ffb300);
+  box-shadow: 0 0 6px rgba(255, 200, 0, 0.5);
+}
+
+.buttons .refresh-button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(145deg, #ffe58a, #ffc933);
+}
+
+/************ Board ************/
+
+.board-container {
+  flex-grow: 1;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+  padding: 0.5rem;
+  overflow: hidden;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  gap: 0.5rem;
+
+  max-width: 100%;
+  max-height: 100%;
+
+  aspect-ratio: 1 / 1;
+
+  justify-items: stretch;
+  align-items: stretch;
+}
+
+.cell {
+  position: relative; /* for crosses */
+
+  color: #222;
+  background: linear-gradient(145deg, #f2f2f2, #dcdcdc);
+  text-align: center;
+  font-weight: bold;
+
+  font-size: clamp(0.6rem, 2.5vmin, 1rem);
+  line-height: 1.2;
+
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+
+  padding: 4px;
+
+  border: 2px solid #999;
+  border-radius: 10px;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.1), inset 0 0 4px rgba(0, 0, 0, 0.3);
+
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+
+  overflow: hidden;
+}
+
+.cell:hover {
+  transform: scale(1.05);
+  background: linear-gradient(145deg, #ffffff, #e3e3e3);
+}
+
+.cell.active {
+  background: linear-gradient(145deg, #dcdcdc, #bfbfbf);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+.cross::after {
+  content: "✖";
+  color: red;
+  font-size: 3em;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  text-shadow: 0 0 5px rgba(255, 0, 0, 0.6);
+}
+
+/************ Mobile devices ************/
+
+@media (max-width: 600px) {
+  .buttons button {
+    padding: 0.5rem 1.5rem;
+    font-size: 0.8rem;
+  }
+
+  .board {
+    width: 100%;
+    max-width: 100%;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .cell {
+    min-width: 0;
+    padding: 0.25rem;
+    font-size: clamp(0.6rem, 3.2vw, 0.9rem);
+    border-width: 1px;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+
+  .cross::after {
+    font-size: 10vw;
+  }
+}
